@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SHADOW } from '../theme';
 import { EventArtwork } from './Artwork';
@@ -145,6 +146,31 @@ export function BottomNavigation({ active, onSelect }: { active: 'home' | 'event
     </SafeAreaView>
   );
 }
+export function OnboardingScreen({ step, title, description, onNext, onSkip, isLast = false }: {
+  step: 1 | 2 | 3; title: string; description: string; onNext: () => void; onSkip: () => void; isLast?: boolean;
+}) {
+  return (
+    <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
+      <StatusBar style="dark" />
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 22 }}>
+        <OnboardingPhone variant={step} />
+      </View>
+      <View style={{ backgroundColor: COLORS.primary, minHeight: 275, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingHorizontal: 28, paddingTop: 34, paddingBottom: 24, justifyContent: 'space-between' }}>
+        <View>
+          <Text style={{ color: '#FFFFFF', fontSize: 22, fontWeight: '700', textAlign: 'center', lineHeight: 30 }}>{title}</Text>
+          <Text style={{ color: '#E6E5FF', fontSize: 14, lineHeight: 23, textAlign: 'center', marginTop: 15 }}>{description}</Text>
+        </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 28 }}>
+          <Pressable onPress={onSkip}><Text style={{ color: '#C8C7FF', fontSize: 15 }}>Skip</Text></Pressable>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {[1, 2, 3].map((item) => <View key={item} style={{ width: item === step ? 9 : 7, height: item === step ? 9 : 7, borderRadius: 5, backgroundColor: item === step ? '#FFFFFF' : '#9292FF' }} />)}
+          </View>
+          <Pressable onPress={onNext}><Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '700' }}>{isLast ? 'Get Started' : 'Next'}</Text></Pressable>
+        </View>
+      </View>
+    </View>
+  );
+}
 export function OnboardingPhone({ variant }: { variant: 1 | 2 | 3 }) {
   return (
     <View style={styles.phoneOuter}>
@@ -153,9 +179,9 @@ export function OnboardingPhone({ variant }: { variant: 1 | 2 | 3 }) {
         {variant === 1 ? <>
           <View style={styles.phoneHeader}><View style={styles.phoneLine} /><View style={styles.phoneLineShort} /></View>
           <View style={styles.phoneSearch}><Ionicons name="search" size={12} color="#A4A4B2" /><Text style={{ color: '#A4A4B2', fontSize: 8 }}>Search...</Text></View>
-          <View style={styles.phoneChips}><View style={{ backgroundColor: '#F15F58' }} /><View style={{ backgroundColor: '#FF9C66' }} /><View style={{ backgroundColor: '#27CEA0' }} /></View>
+          <View style={styles.phoneChips}><View style={{ backgroundColor: '#F15F58', height: 18, flex: 1, borderRadius: 9 }} /><View style={{ backgroundColor: '#FF9C66', height: 18, flex: 1, borderRadius: 9 }} /><View style={{ backgroundColor: '#27CEA0', height: 18, flex: 1, borderRadius: 9 }} /></View>
           <View style={styles.phonePoster}><EventArtwork kind="gala" height={90} /></View>
-          <View style={styles.phoneLines}><View /><View /><View /></View>
+          <View style={styles.phoneLines}><View style={{ height: 5, width: '85%', backgroundColor: '#E8E8EF', borderRadius: 3 }} /><View style={{ height: 5, width: '68%', backgroundColor: '#E8E8EF', borderRadius: 3 }} /><View style={{ height: 5, width: '78%', backgroundColor: '#E8E8EF', borderRadius: 3 }} /></View>
         </> : variant === 2 ? <>
           <Text style={styles.phoneCalendarTitle}>Calendar ▴</Text><Text style={styles.phoneMonth}>‹　 March 2021　 ›</Text>
           <View style={styles.calendarGrid}>{Array.from({ length: 28 }, (_, i) => <View key={i} style={[styles.calendarCell, [8, 13, 18, 24].includes(i) && styles.calendarSelected]}><Text style={{ fontSize: 7, color: [8, 13, 18, 24].includes(i) ? '#FFFFFF' : '#5B5B6A' }}>{i + 1}</Text></View>)}</View>
