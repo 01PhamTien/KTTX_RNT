@@ -5,9 +5,11 @@
 ## Công nghệ
 
 - Expo SDK 57 (stable), React Native 0.86, React 19.2.3
-- Expo Router cho điều hướng 14 màn hình
+- Expo Router cho điều hướng các màn hình
 - react-native-svg cho artwork sự kiện dạng vector
 - react-native-webview + Leaflet + OpenStreetMap cho bản đồ, không cần Google Maps API key
+- expo-location để lấy GPS khi ứng dụng đang mở
+- OSRM Routing để tính tuyến đường lái xe và hướng dẫn từng chặng ngay trong app
 - Expo Go trên Android để chạy thử, không cần Android Studio/Emulator
 
 SDK 57 yêu cầu Node.js 22.13.x trở lên. Expo Go bản Android hiện hành hỗ trợ SDK 57.
@@ -29,8 +31,20 @@ Cài Expo Go trên điện thoại Android, kết nối cùng Wi-Fi với máy t
 - Mở từ tab Map ở thanh điều hướng, mục Nearby You trên Home hoặc nút View on map ở Event Details.
 - Chọn ghim trên bản đồ để đổi sự kiện đang xem; chọn thẻ sự kiện để mở Event Details.
 - Tìm kiếm và lọc theo danh mục.
-- Tọa độ sự kiện là dữ liệu mẫu gần đúng, không dùng GPS của thiết bị.
-- Bản đồ tải Leaflet và bản đồ nền OpenStreetMap qua Internet; cần kết nối mạng. Tuân thủ attribution của OpenStreetMap.
+- Nhấn nút Chỉ đường đến sự kiện để xin quyền vị trí, lấy GPS thật và tính tuyến đường lái xe.
+- Tuyến đường, khoảng cách, thời gian ước tính và các bước rẽ được hiển thị ngay trong EventHub; không mở Google Maps.
+- Nhấn Bắt đầu dẫn đường để theo dõi GPS và cập nhật hướng dẫn khi ứng dụng đang mở.
+- Expo Go chỉ hỗ trợ theo dõi vị trí khi ứng dụng ở foreground; chưa có dẫn đường nền hoặc giọng nói khi tắt ứng dụng.
+- Tọa độ sự kiện trong dữ liệu demo hiện vẫn là tọa độ mẫu gần đúng; cần cập nhật địa chỉ/toạ độ chính xác của từng sự kiện trước khi dùng thực tế.
+- Dịch vụ OSRM công cộng là best-effort, không có SLA; phù hợp demo/đồ án, chưa phù hợp lưu lượng production. Khi phát hành cần dùng dịch vụ định tuyến có SLA hoặc tự host.
+- Bản đồ dùng OpenStreetMap và hiển thị attribution; cần Internet. Với tile server công cộng phải tuân thủ chính sách sử dụng, nhận diện ứng dụng và giới hạn tải.
+
+## Dẫn đường trong ứng dụng
+
+- Xin quyền vị trí khi sử dụng app bằng `expo-location`.
+- Tính tuyến lái xe bằng OSRM Route API (`steps=true`, `geometries=geojson`).
+- Vẽ tuyến đường và vị trí hiện tại trên Leaflet; hiển thị chỉ dẫn từng bước trong app.
+- Không chuyển sang Google Maps. Không hỗ trợ chỉ đường nền/giọng nói khi app đóng trong Expo Go.
 
 ## OTP demo
 
