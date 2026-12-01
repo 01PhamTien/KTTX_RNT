@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, StatusBar, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomNavigation, CategoryPill, EventCard, EventRow, SectionTitle } from '../src/components/UI';
@@ -32,7 +31,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.page}>
-      <StatusBar style="light" backgroundColor={COLORS.primary} />
+      <StatusBar barStyle="light-content" backgroundColor={COLORS.primary} />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 22 }}>
         <View style={[styles.hero, { paddingTop: insets.top + 14 }]}>
           <View style={styles.headerRow}>
