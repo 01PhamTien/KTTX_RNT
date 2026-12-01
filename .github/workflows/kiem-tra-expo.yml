@@ -1,0 +1,26 @@
+name: Kiem tra Expo
+
+on:
+  pull_request:
+    branches: [main, dev]
+  push:
+    branches: [main, dev]
+
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+      - name: Cai Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13
+      - name: Cai thu vien
+        run: npm install
+      - name: Kiem tra phien ban Expo
+        run: npx expo install --check
+      - name: Kiem tra TypeScript
+        run: npx tsc --noEmit
+      - name: Kiem tra Expo Doctor
+        run: npx expo-doctor@latest

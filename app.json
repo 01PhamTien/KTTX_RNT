@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "EventHub",
+    "slug": "eventhub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "eventhub",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.tvu.eventhub",
+      "adaptiveIcon": {
+        "backgroundColor": "#554BFF"
+      }
+    },
+    "ios": {
+      "supportsTablet": false
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
