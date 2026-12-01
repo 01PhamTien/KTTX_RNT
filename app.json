@@ -6,7 +6,6 @@
     "orientation": "portrait",
     "scheme": "eventhub",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "android": {
       "package": "com.tvu.eventhub",
       "adaptiveIcon": {
