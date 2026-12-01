@@ -21,7 +21,7 @@ export default function EventDetailsScreen() {
 
   return (
     <View style={styles.page}>
-      <StatusBar barStyle="light-content" backgroundColor="#6D302D" />
+      <StatusBar barStyle="light-content" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 115 }}>
         <View style={styles.hero}>
           <EventArtwork kind={event.poster} height={270} />
