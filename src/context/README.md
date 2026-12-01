@@ -1,0 +1,1 @@
+State demo dùng React Context trong bộ nhớ thiết bị. Không lưu thông tin nhạy cảm và chưa kết nối API/backend.
