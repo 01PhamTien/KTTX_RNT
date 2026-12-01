@@ -31,7 +31,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.page}>
-      <StatusBar barStyle="light-content" backgroundColor={COLORS.primary} />
+      <StatusBar barStyle="light-content" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 22 }}>
         <View style={[styles.hero, { paddingTop: insets.top + 14 }]}>
           <View style={styles.headerRow}>
