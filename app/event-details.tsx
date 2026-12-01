@@ -4,7 +4,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { Avatar, EventArtwork, PrimaryButton } from '../src/components/UI';
+import { Avatar, PrimaryButton } from '../src/components/UI';
+import { EventArtwork } from '../src/components/Artwork';
 import { getEvent } from '../src/data/events';
 import { useApp } from '../src/context/AppContext';
 import { COLORS, SHADOW } from '../src/theme';
@@ -24,7 +25,7 @@ export default function EventDetailsScreen() {
       <StatusBar style="light" backgroundColor="#6D302D" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 115 }}>
         <View style={styles.hero}>
-          <EventArtwork kind="concert" height={270} />
+          <EventArtwork kind={event.poster} height={270} />
           <View style={[styles.heroBar, { top: insets.top + 10 }]}>
             <Pressable onPress={() => router.back()} style={styles.heroIcon}><Ionicons name="arrow-back" size={25} color="#FFFFFF" /></Pressable>
             <Text style={styles.heroTitle}>Event Details</Text>
