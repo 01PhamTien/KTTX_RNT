@@ -25,7 +25,9 @@
     "react-native-screens": "~4.26.0",
     "react-native-svg": "15.15.4",
     "expo-font": "~57.0.1",
-    "react-native-webview": "13.16.1"
+    "react-native-webview": "13.16.1",
+    "react-dom": "19.2.3",
+    "expo-location": "~57.0.24"
   },
   "devDependencies": {
     "@types/react": "~19.2.0",
