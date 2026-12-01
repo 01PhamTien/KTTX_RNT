@@ -237,7 +237,7 @@ export default function MapScreen() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: '#F4F4F6' },
-  webMap: { ...StyleSheet.absoluteFillObject, backgroundColor: '#F4F4F6' },
+  webMap: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#F4F4F6' },
   topControls: { position: 'absolute', left: 22, right: 22, gap: 16 },
   searchRow: { minHeight: 58, borderRadius: 18, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', paddingLeft: 12, paddingRight: 8, ...SHADOW },
   backButton: { width: 34, height: 42, alignItems: 'center', justifyContent: 'center', marginRight: 5 },
@@ -272,6 +272,6 @@ const styles = StyleSheet.create({
   optionIcon: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   optionLabel: { color: COLORS.text, fontSize: 15, flex: 1 },
   optionEmpty: { width: 21, height: 21, borderRadius: 11, borderWidth: 1.5, borderColor: '#D9D9E2' },
-  loading: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(248,248,250,0.72)' },
+  loading: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(248,248,250,0.72)' },
   loadingText: { color: COLORS.muted, fontSize: 13, marginTop: 9 },
 });
