@@ -1,0 +1,25 @@
+export const COLORS = {
+  primary: '#554BFF',
+  primaryDark: '#463CE8',
+  primarySoft: '#EEF0FF',
+  aqua: '#00D9E8',
+  ink: '#17152D',
+  text: '#35334A',
+  muted: '#85869B',
+  faint: '#A7A8B8',
+  border: '#E7E7ED',
+  surface: '#FFFFFF',
+  canvas: '#FAFAFC',
+  coral: '#F35F58',
+  orange: '#FF9861',
+  green: '#23CFA0',
+  cyan: '#39C9E8',
+  purple: '#8865E8',
+};
+export const SHADOW = {
+  shadowColor: '#303050',
+  shadowOffset: { width: 0, height: 7 },
+  shadowOpacity: 0.08,
+  shadowRadius: 16,
+  elevation: 4,
+} as const;

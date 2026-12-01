@@ -1,0 +1,1 @@
+Component dùng chung cho 14 màn hình EventHub. Artwork SVG được dựng trực tiếp bằng react-native-svg để chạy trong Expo Go.
