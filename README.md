@@ -7,6 +7,7 @@
 - Expo SDK 57 (stable), React Native 0.86, React 19.2.3
 - Expo Router cho điều hướng 14 màn hình
 - react-native-svg cho artwork sự kiện dạng vector
+- react-native-webview + Leaflet + OpenStreetMap cho bản đồ, không cần Google Maps API key
 - Expo Go trên Android để chạy thử, không cần Android Studio/Emulator
 
 SDK 57 yêu cầu Node.js 22.13.x trở lên. Expo Go bản Android hiện hành hỗ trợ SDK 57.
@@ -23,13 +24,21 @@ npx expo start
 
 Cài Expo Go trên điện thoại Android, kết nối cùng Wi-Fi với máy tính, quét QR trong Terminal. Nếu mạng LAN không hoạt động, chạy `npx expo start --tunnel`.
 
+## Map View
+
+- Mở từ tab Map ở thanh điều hướng, mục Nearby You trên Home hoặc nút View on map ở Event Details.
+- Chọn ghim trên bản đồ để đổi sự kiện đang xem; chọn thẻ sự kiện để mở Event Details.
+- Tìm kiếm và lọc theo danh mục.
+- Tọa độ sự kiện là dữ liệu mẫu gần đúng, không dùng GPS của thiết bị.
+- Bản đồ tải Leaflet và bản đồ nền OpenStreetMap qua Internet; cần kết nối mạng. Tuân thủ attribution của OpenStreetMap.
+
 ## OTP demo
 
 - Mã xác thực: `1234`
 - Không gửi SMS/email thật.
 - Đăng nhập/đăng ký là mô phỏng cục bộ, chưa có backend.
 
-## 14 màn hình theo Figma
+## 15 màn hình theo Figma
 
 1. Splash Screen
 2. Onboarding 1
@@ -45,6 +54,7 @@ Cài Expo Go trên điện thoại Android, kết nối cùng Wi-Fi với máy t
 12. Event Details
 13. Notification
 14. My Profile
+15. Map View – bản đồ sự kiện bằng Leaflet + OpenStreetMap trong WebView (tương thích Expo Go).
 
 ## Branch theo từng màn hình
 
