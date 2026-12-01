@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, StatusBar, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { StatusBar } from 'expo-status-bar';
 import { Avatar, PrimaryButton } from '../src/components/UI';
 import { EventArtwork } from '../src/components/Artwork';
 import { getEvent } from '../src/data/events';
@@ -22,7 +21,7 @@ export default function EventDetailsScreen() {
 
   return (
     <View style={styles.page}>
-      <StatusBar style="light" backgroundColor="#6D302D" />
+      <StatusBar barStyle="light-content" backgroundColor="#6D302D" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 115 }}>
         <View style={styles.hero}>
           <EventArtwork kind={event.poster} height={270} />
