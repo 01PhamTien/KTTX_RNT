@@ -177,6 +177,12 @@ export default function MapScreen() {
   }, [route, mapLoaded]);
 
   useEffect(() => {
+    if (mapLoaded) {
+      mapRef.current?.injectJavaScript('window.focusEvent && window.focusEvent(' + JSON.stringify(selectedId) + '); true;');
+    }
+  }, [selectedId, mapLoaded]);
+
+  useEffect(() => {
     if (mapLoaded && currentLocation) {
       mapRef.current?.injectJavaScript('window.setUserLocation && window.setUserLocation(' + currentLocation.latitude + ',' + currentLocation.longitude + '); true;');
     }
