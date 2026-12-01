@@ -46,6 +46,23 @@ Cài Expo Go trên điện thoại Android, kết nối cùng Wi-Fi với máy t
 13. Notification
 14. My Profile
 
+## Branch theo từng màn hình
+
+- `01-khoi-dong`
+- `02-gioi-thieu-1`
+- `03-gioi-thieu-2`
+- `04-gioi-thieu-3`
+- `05-dang-nhap`
+- `06-dang-ky`
+- `07-xac-thuc`
+- `08-dat-lai-mat-khau`
+- `09-trang-chu`
+- `10-tim-kiem`
+- `11-danh-sach-su-kien`
+- `12-chi-tiet-su-kien`
+- `13-thong-bao`
+- `14-ho-so-ca-nhan`
+
 ## Git workflow
 
 - `main`: bản ổn định.
@@ -55,6 +72,6 @@ Cài Expo Go trên điện thoại Android, kết nối cùng Wi-Fi với máy t
 
 ## Thiết kế tham chiếu
 
-Figma: https://www.figma.com/design/DSlYLncWUR6Va3Wg2eDGl8/Event-Booking-App--EventHub--Community---Community-?node-id=696-23686
+Figma: https://www.figma.com/design/DSlYLncWUR6Va3Wg2eDGl8/Event-Booking-App--EventHub--Community---Community-?node-id=704-7854
 
 Các màn hình được dựng bằng component React Native; không sử dụng ảnh chụp toàn màn hình làm background giả tương tác. Artwork minh họa được dựng bằng SVG để dự án tự chạy mà không cần cài thêm native module ngoài Expo Go.
