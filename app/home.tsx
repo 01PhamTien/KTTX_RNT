@@ -25,7 +25,7 @@ export default function HomeScreen() {
 
   const navigate = (target: 'home' | 'events' | 'map' | 'profile') => {
     if (target === 'events') router.push('/events');
-    if (target === 'map') router.push('/search');
+    if (target === 'map') router.push('/map');
     if (target === 'profile') router.push('/profile');
   };
 
@@ -62,7 +62,7 @@ export default function HomeScreen() {
           <View style={styles.giftWrap}><View style={styles.giftLid} /><View style={styles.giftBox}><View style={styles.giftRibbon} /></View><Text style={styles.confetti}>✦　•　✧</Text></View>
         </View>
         <View style={[styles.section, { paddingTop: 28 }]}>
-          <SectionTitle title="Nearby You" onPress={() => router.push('/events')} />
+          <SectionTitle title="Nearby You" action="View Map" onPress={() => router.push('/map')} />
           {EVENTS.slice(2, 4).map((event) => <EventRow key={event.id} item={event} onPress={() => router.push({ pathname: '/event-details', params: { id: event.id } })} />)}
         </View>
       </ScrollView>
