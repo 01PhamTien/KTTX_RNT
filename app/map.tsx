@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import { BottomNavigation, EventArtwork } from '../src/components/UI';
+import { BottomNavigation } from '../src/components/UI';
 import { EventArtwork as PosterArtwork } from '../src/components/Artwork';
 import { EVENTS, type EventItem } from '../src/data/events';
 import { useApp } from '../src/context/AppContext';
