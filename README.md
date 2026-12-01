@@ -4,12 +4,12 @@
 
 ## Công nghệ
 
-- Expo SDK 58 (stable), React Native 0.88, React 19.3
+- Expo SDK 57 (stable), React Native 0.86, React 19.2.3
 - Expo Router cho điều hướng 14 màn hình
 - react-native-svg cho artwork sự kiện dạng vector
 - Expo Go trên Android để chạy thử, không cần Android Studio/Emulator
 
-SDK 58 yêu cầu Node.js 22.13 trở lên. Expo Go trên Android cần tương thích với SDK của dự án.
+SDK 57 yêu cầu Node.js 22.13.x trở lên. Expo Go bản Android hiện hành hỗ trợ SDK 57.
 
 ## Chạy ứng dụng
 
