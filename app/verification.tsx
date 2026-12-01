@@ -11,7 +11,8 @@ export default function VerificationScreen() {
   const purpose = typeof params.purpose === 'string' ? params.purpose : 'signup';
   const [digits, setDigits] = useState(['', '', '', '']);
   const [seconds, setSeconds] = useState(20);
-  const inputs = useRef<Array<TextInput | null>>([]);
+  type TextInputRef = React.ElementRef<typeof TextInput>;
+  const inputs = useRef<Array<TextInputRef | null>>([]);
 
   useEffect(() => {
     if (seconds <= 0) return;
